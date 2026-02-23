@@ -1,0 +1,29 @@
+flask
+mysql-connector-pythonfrom flask import Flask
+import mysql.connector
+import os
+
+app = Flask(__name__)
+
+db_config = {
+    "host": os.environ.get("DB_HOST"),
+    "user": os.environ.get("DB_USER"),
+    "password": os.environ.get("DB_PASSWORD"),
+    "database": os.environ.get("DB_NAME")
+}
+
+@app.route("/")
+def home():
+    return "Flask and MySQL app running using Docker Compose"
+
+@app.route("/db")
+def db_test():
+    conn = mysql.connector.connect(**db_config)
+    cursor = conn.cursor()
+    cursor.execute("SELECT 'Database Connected'")
+    result = cursor.fetchone()
+    conn.close()
+    return result[0]
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000)

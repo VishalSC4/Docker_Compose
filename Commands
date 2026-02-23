@@ -1,0 +1,31 @@
+sudo yum update -y
+sudo yum install docker -y
+sudo systemctl start docker
+sudo systemctl enable docker
+
+sudo usermod -aG docker ec2-user
+
+exit
+login again
+
+groups
+docker ps
+
+sudo dnf install -y libxcrypt-compat
+
+sudo curl -L "https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+sudo chmod +x /usr/local/bin/docker-compose
+docker-compose version
+
+mkdir flask_mysql_project
+cd flask_mysql_project
+
+vi app.py
+vi requirements.txt
+vi Dockerfile
+vi docker-compose.yml
+
+docker-compose up -d --build
+docker ps
+
+docker-compose down
